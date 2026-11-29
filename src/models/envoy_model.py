@@ -45,7 +45,8 @@ class EnvoySim:
         False  # return zero values in store ct phase 1 and matching agg
     )
     lifetime_0: bool = False  # return zero values for lifetime energy
-
+    v1_prod_404: bool = False  # return 404 for /api/v1/production
+    excercise_day: str = ""  # generator excercise day
     stream: bool = False  # streaming mode on/off
     stream_interval: float = 2.0  # sleep time between sending stream data
 
@@ -155,6 +156,8 @@ class EnvoySim:
         self.variable_power = False
         self.store_ct_ph_1_0 = False
         self.lifetime_0 = False
+        self.v1_prod_404 = False
+        self.excercise_day = ""
 
         logger.info(f"sim firmware: {self.firmware}")
         logger.info(f"sim serial: {self.serial}")

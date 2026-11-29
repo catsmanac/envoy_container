@@ -80,6 +80,8 @@ def update_index():
             "variable_power_value": f"{sim.variable_power}",
             "store_ct_ph_1_0_value": f"{sim.store_ct_ph_1_0}",
             "lifetime_0_value": f"{sim.lifetime_0}",
+            "v1_prod_404_value": f"{sim.v1_prod_404}",
+            "excercise_day_value": f"{sim.excercise_day}",
         },
         broadcast=True,
         namespace="/",

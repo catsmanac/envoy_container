@@ -71,6 +71,10 @@ def json_request():
         content: dict[str, Any] = copy.deepcopy(orig_content)
         factor = 0.5 + random.random()
         content["wattsNow"] = round(factor * content["wattsNow"])
+    # apply varying power if sim is enabled
+    elif froute == "api_v1_production" and sim.v1_prod_404:
+        content = {}
+        status = 404
 
     # for tariff endpoint send 401, 404 or 503 status if overridden
     elif froute == "admin_lib_tariff" and ((_s := sim.next_tariff_status) > 0):
@@ -184,6 +188,11 @@ def json_request():
                 for channel in meter["channels"]:
                     channel["actEnergyDlvd"] = 0
                     channel["actEnergyRcvd"] = 0
+
+    # for generator excercise schedule use sim override
+    elif froute == "ivp_ss_gen_schedule" and sim.excercise_day:
+        content["exercise_config"]["day"] = sim.excercise_day
+        status = 200
 
     emit_log(
         f'<code class="highlight">{request.method} {status} {full_path()}</code> '

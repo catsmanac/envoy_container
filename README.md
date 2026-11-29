@@ -159,6 +159,8 @@ These allow manual control to simulate specific behavior to be tested.
 | Variable Power | Return power values with some variations for some requests, see [Power variations](#power-variations). | Use `Variable Power on/off` button to (de-)activate. |
 | Storage CT phase zero | Return storage CT zero phase 1 data for /ivp/meters/readings requests. | Use `Storage CT phase 0 on/off` button to (de-)activate. |
 | Lifetime energy zero | Return zero lifetime energy for /production and /ivp/meters/readings requests. | Use `Lifetime energy 0 on/off` button to (de-)activate. |
+| V1 Production 404 | Return unavailable status for /api/v1/production. Use with NO_SOLAR mode testing | Use `V1 Production 404 on/off` button to (de-)activate. |
+| Generator excercise day | Set a generator excercise day in /ivp/ss/gen_schedule. Use with stanby generator testing | Use `Generator excercise day` button to toggle between `sat` en `wed`. |
 
 ### Build-in simulations
 

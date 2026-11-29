@@ -169,6 +169,18 @@
                         <td id="lifetime_0_value">{{ sim.lifetime_0}}</td>
                         <td><button  id="lifetime_0" class="togglebool" title="Toggle lifetime energy zero on/off">Lifetime energy 0 on/off</button></td>
                     </tr>
+                     <!-- api v1 production unavailable for NO_SOLAR simulation, status and buttons to switch on/off -->
+                    <tr>
+                        <td><div title="V1 Production missing">V1 Production 404:</div></td>
+                        <td id="v1_prod_404_value">{{ sim.lifetime_0}}</td>
+                        <td><button  id="v1_prod_404" class="togglebool" title="Toggle V1 Production 404 on/off">V1 Production on/off</button></td>
+                    </tr>
+                   <!-- Generator excercise day -->
+                    <tr>
+                        <td><div title="Specify excercise day for standby generator">Generator excercise day:</div></td>
+                        <td id="excercise_day_value">{{ sim.excercise_day}}</td>
+                        <td><button  id="btnexcerciseday" class="sendid"  title="Toggleexcercise day">Change generator excercise day</button></td>
+                    </tr>
                 </tbody>
             </table>
         </div>
