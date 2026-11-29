@@ -179,6 +179,22 @@ def btntariffstatusclear(message: Any):
     set_next_status("next_tariff_status", 0)
 
 
+@events.on("btnexcerciseday")  # type: ignore
+def btnexcerciseday(message: Any):
+    """Execute generator excercise change."""
+    sim: EnvoySim | None = getsim()
+    if not sim:
+        return
+    # update the excercise day
+    if sim.excercise_day != "Wed":
+        sim.excercise_day = "Wed"
+    else:
+        sim.excercise_day = "Sat"
+    update_index()
+    if sim.verbosity > 1:
+        emit_log(f"excercise day {sim.excercise_day}", True)
+
+
 @events.on("showfixturefile")  # type: ignore
 def showfixturefile(message: Any):
     """Show fixture file content in viewer."""

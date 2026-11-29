@@ -71,6 +71,10 @@ def json_request():
         content: dict[str, Any] = copy.deepcopy(orig_content)
         factor = 0.5 + random.random()
         content["wattsNow"] = round(factor * content["wattsNow"])
+    # apply varying power if sim is enabled
+    elif froute == "api_v1_production" and sim.v1_prod_404:
+        content = {}
+        status = 404
 
     # for tariff endpoint send 401, 404 or 503 status if overridden
     elif froute == "admin_lib_tariff" and ((_s := sim.next_tariff_status) > 0):
@@ -145,6 +149,19 @@ def json_request():
         if sim.active_eim_0 and len(content["production"]) > 1:
             content["production"][1]["activeCount"] = 0
 
+        if sim.lifetime_0:
+            if len(content["production"]) > 1:
+                content["production"][1]["whLifetime"] = 0
+                for line in content["production"][1]["lines"]:
+                    line["whLifetime"] = 0
+            else:
+                # non-metered has no eim section
+                content["production"][0]["whLifetime"] = 0
+            for cons in content["consumption"]:
+                cons["whLifetime"] = 0
+                for line in cons["lines"]:
+                    line["whLifetime"] = 0
+
     # for /ivp/meters/readings set ph1 data to 0 and agg value to ph2 if sim is enabled
     # and apply varying power if sim is enabled
     elif froute == "ivp_meters_readings":
@@ -163,6 +180,19 @@ def json_request():
                 if item not in ("eid", "timestamp"):
                     content[2]["channels"][0][item] = 0
                     content[2][item] = value
+
+        if sim.lifetime_0:
+            for meter in content:
+                meter["actEnergyDlvd"] = 0
+                meter["actEnergyRcvd"] = 0
+                for channel in meter["channels"]:
+                    channel["actEnergyDlvd"] = 0
+                    channel["actEnergyRcvd"] = 0
+
+    # for generator excercise schedule use sim override
+    elif froute == "ivp_ss_gen_schedule" and sim.excercise_day:
+        content["exercise_config"]["day"] = sim.excercise_day
+        status = 200
 
     emit_log(
         f'<code class="highlight">{request.method} {status} {full_path()}</code> '

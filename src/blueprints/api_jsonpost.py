@@ -15,6 +15,7 @@ from utils import (
     getsim,
     route_to_file,
     update_cache_list,
+    update_index,
 )
 
 logger = logging.getLogger(__name__)
@@ -235,6 +236,9 @@ def post_ivp_ss_gen_schedule():
         if item == "exercise_config":
             sim.fixture_cache[file_loaded][item] = req_content[item]
     content, status, file_loaded, added = sim.load_json(file_loaded)
+    if sim.excercise_day != content["exercise_config"]["day"]:
+        sim.excercise_day = content["exercise_config"]["day"]
+        update_index()
 
     emit_log(
         f'<code class="highlight">{request.method} {status} {full_path()}</code> '
@@ -253,6 +257,23 @@ def post_ivp_ivp_ss_gen_config():
     for item in sim.fixture_cache[file_loaded]:
         if item == "charge_from_generator":
             sim.fixture_cache[file_loaded][item] = req_content[item]
+    content, status, file_loaded, added = sim.load_json(file_loaded)
+
+    emit_log(
+        f'<code class="highlight">{request.method} {status} {full_path()}</code> '
+        + f"fixture {file_loaded} {content if sim.verbosity > 0 else ''}",
+        True,
+    )
+    return jsonify(content), status
+
+
+@api_jsonpost.route("/ivp/sc/sched", methods=["PUT", "POST"])
+def post_ivp_sc_sched():
+    """PUT, POST tariff data."""
+    sim, req_content, content, status, file_loaded = get_sim_or_abort()
+
+    # update sched data in cache
+    sim.fixture_cache[file_loaded].update(req_content)
     content, status, file_loaded, added = sim.load_json(file_loaded)
 
     emit_log(
