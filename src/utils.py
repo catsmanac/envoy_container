@@ -70,6 +70,7 @@ def update_index():
             "timeoutsim_value": f"{sim.timeoutsim}",
             "fulltimeoutsim_value": f"{sim.fulltimeoutsim}",
             "hometimeoutsim_value": f"{sim.hometimeoutsim}",
+            "productiontimeoutsim_value": f"{sim.productiontimeoutsim}",
             "sleepers_value": f"sleepers: {sim.sleepers}",
             "next_request_status_value": f"{sim.next_request_status}",
             "empty_inverter_array_value": f"{sim.empty_inverter_array}",
@@ -89,7 +90,7 @@ def update_index():
 
 
 def full_path():
-    """Full route name with arguments appended"""
+    """Full route name with arguments appended."""
     endpoint = request.path
     # add argument name and values
     for arg, val in request.args.items():
@@ -136,6 +137,10 @@ async def before_requests():
             and request.path not in ("/info", "/info.xml", "/auth/check_jwt")
         )
         or (sim.hometimeoutsim and request.path == "/home")
+        or (
+            sim.productiontimeoutsim
+            and request.path in ["/production.json", "/production"]
+        )
         or sim.fulltimeoutsim
     ):
         emit_log(f"Sleeping on {request_ip} {endpoint}", logit=True)

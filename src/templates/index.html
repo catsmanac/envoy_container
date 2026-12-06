@@ -92,6 +92,18 @@
                         <td id="envoy_cycling_value"><div title="Number of requests to end of restart">{{ sim.envoy_cycling }}</div></td>
                         <td><button  id="btnrestart" class="sendid" title="Simulate or cancel restart cycle">Restart</button></td>
                     </tr>
+                   <!-- Timeout simulation for /home, status and button to toggle on/off, count of requests shered with timeout simulation-->
+                    <tr>
+                        <td><div title="Simulate home timeout by delaying request reply">/Home Timeout sim:</div></td>
+                        <td id="hometimeoutsim_value">{{ sim.hometimeoutsim }}</td>
+                        <td><button  id="hometimeoutsim" class="togglebool" title="Toggle /home timeout simulation on/off">Timeout on/off</button></td>
+                    </tr>
+                   <!-- Timeout simulation for /production, status and button to toggle on/off, count of requests shered with timeout simulation-->
+                    <tr>
+                        <td><div title="Simulate /production timeout by delaying request reply">/production Timeout sim:</div></td>
+                        <td id="productiontimeoutsim_value">{{ sim.productiontimeoutsim }}</td>
+                        <td><button  id="productiontimeoutsim" class="togglebool" title="Toggle /production timeout simulation on/off">Timeout on/off</button></td>
+                    </tr>
                    <!-- Timeout simulation, status and button to toggle on/off, count of requests that are in timeout mode-->
                     <tr>
                         <td><div title="Simulate timeout by delaying request reply">Timeout sim:</div></td>
@@ -104,12 +116,6 @@
                         <td><div title="Simulate full timeout by delaying request reply">Full Timeout sim:</div></td>
                         <td id="fulltimeoutsim_value">{{ sim.fulltimeoutsim }}</td>
                         <td><button  id="fulltimeoutsim" class="togglebool" title="Toggle full timeout simulation on/off">Full Timeout on/off</button></td>
-                    </tr>
-                   <!-- Timeout simulation for /home, status and button to toggle on/off, count of requests shered with timeout simulation-->
-                    <tr>
-                        <td><div title="Simulate home timeout by delaying request reply">/Home Timeout sim:</div></td>
-                        <td id="hometimeoutsim_value">{{ sim.hometimeoutsim }}</td>
-                        <td><button  id="hometimeoutsim" class="togglebool" title="Toggle /home timeout simulation on/off">Timeout on/off</button></td>
                     </tr>
                    <!-- Any request status simulation, selected value and buttons to select -->
                     <tr>
