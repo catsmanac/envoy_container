@@ -148,6 +148,8 @@ These allow manual control to simulate specific behavior to be tested.
 |------|-------------|-------|
 | JWT Authorized | Shows the JWT endpoint was used.| Only `/info` and `/home` endpoints can be accessed withouth authorization. For other endpoint API client must authorize with /auth/check_jwt. Use it to force unauthorized state.|
 | Restarting | If non-zero a restart simulation is active and status 500 is returned| The value is how many client requests are still needed to end a restarting simulation. Use the `Restart` button to (de-)activate a restart. |
+| /Home Timeout sim | Will delay any reply for /Home endpoint by 5 minutes thus effectively resulting in client request timeouts. | Use the `Timeout on/off` button to (de-)activate. The sleepers count shows how many requests are in this state. |
+| /Production Timeout sim | Will delay any reply for /production by 5 minutes thus effectively resulting in client request timeouts. | Use the `Timeout on/off` button to (de-)activate. The sleepers count shows how many requests are in this state. |
 | Timeout sim | Will delay non /info or /auth/check_jwt replies by 5 minutes thus effectively resulting in client request timeouts. | Use the `Timeout on/off` button to (de-)activate. The sleepers count shows how many requests are in this state. |
 | Full Timeout sim | Will delay any reply by 5 minutes thus effectively resulting in client request timeouts. | Use the `Timeout on/off` button to (de-)activate. The sleepers count shows how many requests are in this state. |
 | Next req Status | Force selected status on all requests. | Use the `401`, `404` , `503` buttons to select a status to use and `clear` to end status forcing. |

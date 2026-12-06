@@ -32,6 +32,9 @@ class EnvoySim:
     hometimeoutsim: bool = (
         False  # simulate timeout on /home by long wait time before response
     )
+    productiontimeoutsim: bool = (
+        False  # simulate timeout on /production by long wait time before response
+    )
     sleepers: int = 0  # number of sleeping requests
     ip_sleep_time: int = 450  # sleep this long to simulate timeout
     next_request_status: int = 0  # next request reply status if not 0
@@ -146,6 +149,7 @@ class EnvoySim:
         self.timeoutsim = False
         self.fulltimeoutsim = False
         self.hometimeoutsim = False
+        self.productiontimeoutsim = False
         self.sleepers = 0
         self.next_request_status = 0
         self.empty_inverter_array = False
