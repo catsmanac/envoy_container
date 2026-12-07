@@ -71,7 +71,7 @@ def update_index():
             "fulltimeoutsim_value": f"{sim.fulltimeoutsim}",
             "hometimeoutsim_value": f"{sim.hometimeoutsim}",
             "productiontimeoutsim_value": f"{sim.productiontimeoutsim}",
-            "sleepers_value": f"sleepers: {sim.sleepers}",
+            "sleepers_value": f"{sim.sleepers}",
             "next_request_status_value": f"{sim.next_request_status}",
             "empty_inverter_array_value": f"{sim.empty_inverter_array}",
             "invalid_json_value": f"{sim.invalid_json}",

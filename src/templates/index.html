@@ -37,13 +37,11 @@
             <h3>Configuration</h3>
             <table id="info_table">
                 <!-- Table has multiple collumns: configuration item name, current value, command controls and misc info -->
-                <tbody>
+                <tbody id="info_table_body">
                     <!-- Verbosity level selector -->
-                    <tr>
-                        <td>Verbose:</td>
-                        <td id="verbosity_value">{{ sim.verbosity }}</td>
-                        <td><button  id="btnverbosity" class="sendid" title="Toggle verbosity 0-1-2-0">Change Verbosity</button></td>
-                    </tr>
+                    <script>
+                        sendidButtonTabEntry("info_table_body", "verbosity", [["verbosity", "Toggle verbosity"]] )
+                    </script>
                     <!-- Envoy serial number returned in all data with serial number, overrides file values-->
                     <tr>
                         <td>Serial number:</td>
@@ -56,12 +54,13 @@
                     </tr>
                     <!-- Current loaded fixture folder-->
                     <tr>
-                        <td><div title="Current active fixture folder">Fixture folder:</div></td>
+                        <td>Loaded fixture:</td>
                         <td id="path_value">{{ sim.path }}</td>
                     </tr>
                     <!-- Selector for next fixture to load and command button to load selected fixture-->
                     <tr>
-                        <td><div title="Fixture folder to load">Switch to fixture:</div></td>
+                        <td><button  id="btnchangesim">Load fixture folder</button>
+                        <button  id="btnremembersim">Remember</button></td>
                         <td>
                             <select id="select_sim" title="Select fixture folder to load.">
                                 {% for item in sims %}
@@ -69,124 +68,34 @@
                                 {% endfor %}
                             </select>
                         </td>
-                        <td><div title="Load selected fixture folder">
-                            <button  id="btnchangesim">< Load</button>
-                            <button  id="btnremembersim">Remember ></button>
-                        </div></td>
                     </tr>
-                    <!-- Variable power on power values simulation, status and buttons to switch on/off -->
+                   <!-- State of JWT key, if JWT validate req was send and button to toggle state on/off-->
                     <tr>
-                        <td><div title="Return varying power values">Varying Power values:</div></td>
-                        <td id="variable_power_value">{{ sim.variable_power}}</td>
-                        <td><button  id="variable_power" class="togglebool" title="Toggle variable Power on/off">Variable power on/off</button></td>
-                    </tr>
-                    <!-- State of JWT key, if JWT validate req was send and button to toggle state on/off-->
-                    <tr>
-                        <td>JWT Authorized:</td>
+                        <td><button id="btnauthorize" class="sendid">Authorized on/off</button></td>
                         <td id="authorized_value">{{ sim.authorized() }} ({{ sim.auth_count }})</td>
-                        <td><button id="btnauthorize" class="sendid" title="Toggle authorized on/off">Authorized on/off</button></td>
                     </tr>
-                    <!-- Envoy restarting simulation, counter to completion and button to toggle on/off-->
-                    <tr>
-                        <td>Restarting:</td>
-                        <td id="envoy_cycling_value"><div title="Number of requests to end of restart">{{ sim.envoy_cycling }}</div></td>
-                        <td><button  id="btnrestart" class="sendid" title="Simulate or cancel restart cycle">Restart</button></td>
-                    </tr>
-                   <!-- Timeout simulation for /home, status and button to toggle on/off, count of requests shered with timeout simulation-->
-                    <tr>
-                        <td><div title="Simulate home timeout by delaying request reply">/Home Timeout sim:</div></td>
-                        <td id="hometimeoutsim_value">{{ sim.hometimeoutsim }}</td>
-                        <td><button  id="hometimeoutsim" class="togglebool" title="Toggle /home timeout simulation on/off">Timeout on/off</button></td>
-                    </tr>
-                   <!-- Timeout simulation for /production, status and button to toggle on/off, count of requests shered with timeout simulation-->
-                    <tr>
-                        <td><div title="Simulate /production timeout by delaying request reply">/production Timeout sim:</div></td>
-                        <td id="productiontimeoutsim_value">{{ sim.productiontimeoutsim }}</td>
-                        <td><button  id="productiontimeoutsim" class="togglebool" title="Toggle /production timeout simulation on/off">Timeout on/off</button></td>
-                    </tr>
-                   <!-- Timeout simulation, status and button to toggle on/off, count of requests that are in timeout mode-->
-                    <tr>
-                        <td><div title="Simulate timeout by delaying request reply">Timeout sim:</div></td>
-                        <td id="timeoutsim_value">{{ sim.timeoutsim }}</td>
-                        <td><button  id="timeoutsim" class="togglebool" title="Toggle timeout simulation on/off">Timeout on/off</button></td>
-                        <td><div id="sleepers_value" title="Number of request replies with active delay">sleepers: {{ sim.sleepers }}</div></td>
-                    </tr>
-                   <!-- Full Timeout simulation, status and button to toggle on/off, count of requests that are in timeout mode-->
-                    <tr>
-                        <td><div title="Simulate full timeout by delaying request reply">Full Timeout sim:</div></td>
-                        <td id="fulltimeoutsim_value">{{ sim.fulltimeoutsim }}</td>
-                        <td><button  id="fulltimeoutsim" class="togglebool" title="Toggle full timeout simulation on/off">Full Timeout on/off</button></td>
-                    </tr>
-                   <!-- Any request status simulation, selected value and buttons to select -->
-                    <tr>
-                        <td><div title="Use this status for next request reply">Next req Status:</div></td>
-                        <td id="next_request_status_value"><div title="If 0 uses regular request status">{{ sim.next_request_status }}</div></td>
-                        <td>
-                            <button  id="btn401" class="sendid" title="Force 401 status for next request">401</button>
-                            <button  id="btn404" class="sendid" title="Force 404 status for next request">404</button>
-                            <button  id="btn503" class="sendid" title="Force 503 status for next request">503</button>
-                            <button  id="btnstatusclear" class="sendid" title="Use request status for next requests">clear</button>
-                        </td>
-                    </tr>
-                   <!-- Empty inverter array issue simulation, status and buttons to switch on/off -->
-                    <tr>
-                        <td><div title="Return empty inverter arrays">Empty inverter array:</div></td>
-                        <td id="empty_inverter_array_value">{{ sim.empty_inverter_array}}</td>
-                        <td><button  id="empty_inverter_array" class="togglebool" title="Toggle empty inverter array on/off">Empty array on/off</button></td>
-                    </tr>
-                   <!-- Malformed inverter json issue simulation, status and buttons to switch on/off -->
-                    <tr>
-                        <td><div title="Return malformed json inverter data">Inverter invalid json:</div></td>
-                        <td id="invalid_json_value">{{ sim.invalid_json}}</td>
-                        <td><button  id="invalid_json" class="togglebool" title="Toggle invalid inverter json on/off">Invalid json on/off</button></td>
-                    </tr>
-                   <!-- Tariff request status simulation, selected value and buttons to select -->
-                    <tr>
-                        <td><div title="Use this status for next tariff request reply">Next tariff status:</div></td>
-                        <td id="next_tariff_status_value"><div title="If 0 uses regular request status">{{sim.next_tariff_status }}</div></td>
-                        <td>
-                            <button  id="btntariff401" class="sendid" title="Force 401 status for next tariff request">401</button>
-                            <button  id="btntariff404" class="sendid" title="Force 404 status for next tariff request">404</button>
-                            <button  id="btntariff503" class="sendid" title="Force 503 status for next tariff request">503</button>
-                            <button  id="btntariffstatusclear" class="sendid" title="Use request status for next tariff requests">clear</button>
-                        </td>
-                    </tr>
-                    <!-- Zero sc sched endpoint status issue simulation, status and buttons to switch on/off -->
-                    <tr>
-                        <td><div title="Return sc sched invalid status">Invalid sc sched status:</div></td>
-                        <td id="sc_sched_status_0_value">{{ sim.sc_sched_status_0}}</td>
-                        <td><button  id="sc_sched_status_0" class="togglebool" title="Toggle sc sched invalid status on/off">SC sched status 0 on/off</button></td>
-                    </tr>
-                    <!-- Active eimcount 0 production endpoint simulation, status and buttons to switch on/off -->
-                    <tr>
-                        <td><div title="Return zero active eim">activeEim zero:</div></td>
-                        <td id="active_eim_0_value">{{ sim.active_eim_0}}</td>
-                        <td><button  id="active_eim_0" class="togglebool" title="Toggle active eim 0 on/off">Active eim 0 on/off</button></td>
-                    </tr>
-                    <!-- Storage CT phase data zero issue simulation, status and buttons to switch on/off -->
-                    <tr>
-                        <td><div title="Storage CT phase all zero">Storage CT phase zero:</div></td>
-                        <td id="store_ct_ph_1_0_value">{{ sim.store_ct_ph_1_0}}</td>
-                        <td><button  id="store_ct_ph_1_0" class="togglebool" title="Toggle store CT phase zero on/off">Storage CT phase 0 on/off</button></td>
-                    </tr>
-                    <!-- Lifetime energy zero at startup issue simulation, status and buttons to switch on/off -->
-                    <tr>
-                        <td><div title="Lifetime energy zero">Lifetime energy zero:</div></td>
-                        <td id="lifetime_0_value">{{ sim.lifetime_0}}</td>
-                        <td><button  id="lifetime_0" class="togglebool" title="Toggle lifetime energy zero on/off">Lifetime energy 0 on/off</button></td>
-                    </tr>
-                     <!-- api v1 production unavailable for NO_SOLAR simulation, status and buttons to switch on/off -->
-                    <tr>
-                        <td><div title="V1 Production missing">V1 Production 404:</div></td>
-                        <td id="v1_prod_404_value">{{ sim.lifetime_0}}</td>
-                        <td><button  id="v1_prod_404" class="togglebool" title="Toggle V1 Production 404 on/off">V1 Production on/off</button></td>
-                    </tr>
-                   <!-- Generator excercise day -->
-                    <tr>
-                        <td><div title="Specify excercise day for standby generator">Generator excercise day:</div></td>
-                        <td id="excercise_day_value">{{ sim.excercise_day}}</td>
-                        <td><button  id="btnexcerciseday" class="sendid"  title="Toggleexcercise day">Change generator excercise day</button></td>
-                    </tr>
+                   <!-- buttonrows-->
+                    <script>
+                        toggleButtonTabEntry("info_table_body","variable_power", "Variable Power on/off" )
+                        sendidButtonTabEntry("info_table_body", "envoy_cycling", [["restart", "Restart cycle on/off"]] )
+                    </script>
+                    <tr><td>Delayed requests: </td><td><div id="sleepers_value" title="Number of request replies with active delay"></div></td></tr>
+                    <script>
+                        toggleButtonTabEntry("info_table_body","hometimeoutsim", "/home timeout simulation on/off" )
+                        toggleButtonTabEntry("info_table_body","productiontimeoutsim", "/production timeout simulation on/off" )
+                        toggleButtonTabEntry("info_table_body","timeoutsim", "Timeout simulation on/off" )
+                        toggleButtonTabEntry("info_table_body","fulltimeoutsim", "Full timeout simulation on/off" )
+                        sendidButtonTabEntry("info_table_body", "next_request_status", [["401", "Next Request: 401"],["404", "404"],["503", "btn503"],["statusclear", "clear"]] )
+                        toggleButtonTabEntry("info_table_body","empty_inverter_array", "Empty inverter array on/off" )
+                        toggleButtonTabEntry("info_table_body","invalid_json", "Invalid inverter json on/off" )
+                        sendidButtonTabEntry("info_table_body", "next_tariff_status", [["tariff401", "Next Tariff: 401"],["tariff404", "404"],["tariff503", "503"],["tariffstatusclear", "clear"]] )
+                        toggleButtonTabEntry("info_table_body","sc_sched_status_0", "SC sched invalid status on/off" )
+                        toggleButtonTabEntry("info_table_body","active_eim_0", "Active eim 0 on/off" )
+                        toggleButtonTabEntry("info_table_body","store_ct_ph_1_0", "Store CT phase zero on/off" )
+                        toggleButtonTabEntry("info_table_body","lifetime_0", "Lifetime energy zero on/off" )
+                        toggleButtonTabEntry("info_table_body","v1_prod_404", "V1 Production 404 on/off" )
+                        sendidButtonTabEntry("info_table_body", "excercise_day", [["excerciseday", "Change generator excercise day"]] )
+                    </script>
                 </tbody>
             </table>
         </div>

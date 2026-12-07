@@ -103,6 +103,34 @@ function includeHTML() {
   }
 }
 
+function toggleButtonTabEntry(parentId, id, buttonLabel) {
+    // table row with button in first cell and status in next
+    let template = `
+        <tr>
+            <td><button id=${id} class="togglebool">${buttonLabel}</button></td>
+            <td id="${id}_value">{{ sim.${id} }}</td>
+        </tr>`;
+    parent = document.getElementById(parentId);
+    parent.innerHTML += template;
+}
+
+function sendidButtonTabEntry(parentId, id, idAndLabels) {
+    // table row with button in first cell and status in next
+    var btns = ""
+    for (const idAndLabel of idAndLabels) {
+        let btnTemplate = `<button id="btn${idAndLabel[0]}" class="sendid">${idAndLabel[1]}</button>`;
+        btns += btnTemplate
+    }
+    let template = `
+        <tr>
+            <td>${btns}</td>
+            <td id="${id}_value">{{ sim.${id} }}</td>
+        </tr>`;
+    parent = document.getElementById(parentId);
+    parent.innerHTML += template;
+    console.log(template)
+}
+
 // connect to socketio and send/receive messages
 //
 $(document).ready(function(){
