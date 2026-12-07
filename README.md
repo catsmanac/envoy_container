@@ -134,35 +134,36 @@ Provides status and options to select for the running simulator.
 
 | Item | Description | Notes |
 |------|-------------|-------|
-| Verbose | Verbosity level for log tab from 0-2 | Use the `Change verbosity` button to change it |
+| Verbose | Verbosity level for log tab from 0-2 | Use the `Toggle verbosity` button to change it |
 | Serial number | Envoy serial number in use | Default or as set in environment variables, if not specified from the fixture file `info` |
 | Firmware version | Envoy firmware version as found in the fixture file `info` | |
-| Fixture folder | Current active fixture fileset folder | As set in environment variables or manualy selected |
-| Switch to fixture | Select a new fixture file set to use | Select fileset from pulldown and use `Load` button to activate it. Simulator will reload with new fixture data. Use the `Remember >` button to update the environment file with selected one in the pulldown.|
+| Loaded fixture | Current active fixture fileset folder | As set in environment variables or manualy |
+| Load fixture folder | Select a new fixture file set to use | Select fileset from pulldown and use `Load fixture folder` button to activate it. Simulator will reload with new fixture data. Use the `Remember >` button to update the environment file with selected one in the pulldown.|
 
 ### Manual simulations
 
-These allow manual control to simulate specific behavior to be tested.
+These provide manual controls to simulate specific behavior to be tested.
 
 | Item | Description | Notes |
 |------|-------------|-------|
-| JWT Authorized | Shows the JWT endpoint was used.| Only `/info` and `/home` endpoints can be accessed withouth authorization. For other endpoint API client must authorize with /auth/check_jwt. Use it to force unauthorized state.|
-| Restarting | If non-zero a restart simulation is active and status 500 is returned| The value is how many client requests are still needed to end a restarting simulation. Use the `Restart` button to (de-)activate a restart. |
-| /Home Timeout sim | Will delay any reply for /Home endpoint by 5 minutes thus effectively resulting in client request timeouts. | Use the `Timeout on/off` button to (de-)activate. The sleepers count shows how many requests are in this state. |
-| /Production Timeout sim | Will delay any reply for /production by 5 minutes thus effectively resulting in client request timeouts. | Use the `Timeout on/off` button to (de-)activate. The sleepers count shows how many requests are in this state. |
-| Timeout sim | Will delay non /info or /auth/check_jwt replies by 5 minutes thus effectively resulting in client request timeouts. | Use the `Timeout on/off` button to (de-)activate. The sleepers count shows how many requests are in this state. |
-| Full Timeout sim | Will delay any reply by 5 minutes thus effectively resulting in client request timeouts. | Use the `Timeout on/off` button to (de-)activate. The sleepers count shows how many requests are in this state. |
-| Next req Status | Force selected status on all requests. | Use the `401`, `404` , `503` buttons to select a status to use and `clear` to end status forcing. |
-| Empty Inverter Array | Return an empty inverter array for /api/v1/production/inverters requests. | Use `Empty array on/off` button to (de-)activate. |
-| Inverter Invalid json | Return malformed inverter json for /api/v1/production/inverters requests. | Use `Invalid json on/off` button to (de-)activate. |
-| Next tariff Status | Force selected status for /lib/admin/tariff endpoint requests. | Use the `401`, `404` , `503` buttons to select a status to use and `clear` to end status forcing. |
-| invalid sc sched status | Return an invalid status 0 for /ivp/sc/sched endpoint requests. | Use `SC sched status 0 on/off` button to (de-)activate. |
-| ActiveEim zero | Return Production type=eim activeCount = 0 for /production requests.| Use `Active eim 0 on/off` button to (de-)activate. |
-| Variable Power | Return power values with some variations for some requests, see [Power variations](#power-variations). | Use `Variable Power on/off` button to (de-)activate. |
-| Storage CT phase zero | Return storage CT zero phase 1 data for /ivp/meters/readings requests. | Use `Storage CT phase 0 on/off` button to (de-)activate. |
-| Lifetime energy zero | Return zero lifetime energy for /production and /ivp/meters/readings requests. | Use `Lifetime energy 0 on/off` button to (de-)activate. |
-| V1 Production 404 | Return unavailable status for /api/v1/production. Use with NO_SOLAR mode testing | Use `V1 Production 404 on/off` button to (de-)activate. |
-| Generator excercise day | Set a generator excercise day in /ivp/ss/gen_schedule. Use with stanby generator testing | Use `Generator excercise day` button to toggle between `sat` en `wed`. |
+| Authorized on/off| Shows if the JWT endpoint was used.| Only `/info` and `/home` endpoints can be accessed withouth authorization. For other endpoint API client must authorize with /auth/check_jwt. Use it to force unauthorized state.|
+| Variable Power on/off | Return power values with some variations for some requests, see [Power variations](#power-variations). |  |
+| Restarcycle on/off | If non-zero a restart simulation is active and status 500 is returned | The value is how many client requests are still needed to end a restarting simulation. |
+| Delayed requests| Shows how many requests are in delayed state by one of the timeout simulations. | |
+| /Home Timeout simulation on/off | Will delay any reply for /Home endpoint by 5 minutes thus effectively resulting in client request timeouts. | |
+| /Production Timeout simulation on/off | Will delay any reply for /production by 5 minutes thus effectively resulting in client request timeouts. | |
+| Timeout simulation on/off | Will delay non /info or /auth/check_jwt replies by 5 minutes thus effectively resulting in client request timeouts. | |
+| Full Timeout simulation on/off | Will delay any reply by 5 minutes thus effectively resulting in client request timeouts. | |
+| Next Request: 401 | Force selected status on all requests. | Use the `401`, `404` , `503` buttons to select a status to use and `clear` to end status forcing. |
+| Empty Inverter Array on/off | Return an empty inverter array for /api/v1/production/inverters requests. | |
+| Inverter Invalid json on/off | Return malformed inverter json for /api/v1/production/inverters requests. | |
+| Next tariff: 401 | Force selected status for /lib/admin/tariff endpoint requests. | Use the `401`, `404` , `503` buttons to select a status to use and `clear` to end status forcing. |
+| Invalid sc sched status on/off | Return an invalid status 0 for /ivp/sc/sched endpoint requests. | |
+| ActiveEim zero on/off | Return Production type=eim activeCount = 0 for /production requests.| |
+| Storage CT phase zero on/off | Return storage CT zero phase 1 data for /ivp/meters/readings requests. | |
+| Lifetime energy zero on/off | Return zero lifetime energy for /production and /ivp/meters/readings requests. |  |
+| V1 Production 404 on/off | Return unavailable status for /api/v1/production. | Use with NO_SOLAR mode testing |
+| Change generator excercise day | Togle generator excercise day in /ivp/ss/gen_schedule between `sat` en `wed`. | Use with standby generator testing  |
 
 ### Build-in simulations
 
